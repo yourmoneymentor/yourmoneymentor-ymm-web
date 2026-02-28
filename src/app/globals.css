@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* YMM theme tokens */
+:root {
+  --ymm-bg: #ffffff;
+  --ymm-text: #1d022d;
+  --ymm-text-muted: #523a55;
+  --ymm-primary: #f76301;
+  --ymm-primary-2: #ffae06;
+  --ymm-secondary: #620094;
+  --ymm-surface: #ffffff;
+  --ymm-border: #e6e0ea;
+  --ymm-shadow: 0 10px 30px rgba(29, 2, 45, 0.12);
+  --ymm-radius-sm: 10px;
+  --ymm-radius-md: 16px;
+  --ymm-radius-lg: 24px;
+  --ymm-font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+}
+
+/* Map YMM tokens into Tailwind v4 theme variables */
+@theme inline {
+  --color-background: var(--ymm-bg);
+  --color-foreground: var(--ymm-text);
+  --font-sans: var(--ymm-font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+body {
+  background: var(--ymm-bg);
+  color: var(--ymm-text);
+  font-family: var(--ymm-font-sans);
+}
+
+a { color: var(--ymm-secondary); }

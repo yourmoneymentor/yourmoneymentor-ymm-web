@@ -1,0 +1,1220 @@
+{
+  "meta": {
+    "id": "credit_sim_v1",
+    "scoreScale": "300-850",
+    "audience": "15-18",
+    "timelineMonths": 36,
+    "decisionCount": 36
+  },
+  "startingState": {
+    "score": 620,
+    "factors": {
+      "paymentHistory": 0.65,
+      "utilisation": 0.55,
+      "age": 0.3,
+      "mix": 0.2,
+      "inquiries": 0.8
+    },
+    "accounts": [
+      {
+        "id": "card_1",
+        "type": "revolving",
+        "limit": 500,
+        "balance": 0,
+        "ageMonths": 2,
+        "status": "open"
+      }
+    ],
+    "inquiries": []
+  },
+  "decisions": [
+    {
+      "id": "m01_utilisation_monthly_spend",
+      "month": 1,
+      "prompt": "You\u2019ve just got your first credit card (limit \u00a3500). How much do you put on it this month?",
+      "options": [
+        {
+          "id": "opt_a_m01",
+          "label": "\u00a340\u2013\u00a350 (keep it under 10%)",
+          "effects": {
+            "utilisationTarget": 0.1,
+            "paymentOnTime": true
+          },
+          "explain": "Low utilisation is easier to manage and looks safer to lenders."
+        },
+        {
+          "id": "opt_b_m01",
+          "label": "\u00a3120\u2013\u00a3150 (around 30%)",
+          "effects": {
+            "utilisationTarget": 0.3,
+            "paymentOnTime": true
+          },
+          "explain": "30% is usually fine, but lower is better if you can."
+        },
+        {
+          "id": "opt_c_m01",
+          "label": "\u00a3350\u2013\u00a3450 (70\u201390%)",
+          "effects": {
+            "utilisationTarget": 0.85,
+            "paymentOnTime": true
+          },
+          "explain": "High utilisation can drop your score even if you pay on time."
+        }
+      ],
+      "tags": [
+        "utilisation"
+      ]
+    },
+    {
+      "id": "m02_pay_in_full_vs_minimum",
+      "month": 2,
+      "prompt": "Statement day. How do you pay it off?",
+      "options": [
+        {
+          "id": "opt_a_m02",
+          "label": "Pay in full",
+          "effects": {
+            "paymentOnTime": true,
+            "balanceAfterPayment": 0
+          },
+          "explain": "Paying in full avoids interest and keeps your balance low."
+        },
+        {
+          "id": "opt_b_m02",
+          "label": "Pay the minimum",
+          "effects": {
+            "paymentOnTime": true,
+            "balanceAfterPayment": "keep"
+          },
+          "explain": "You\u2019re on time, but you\u2019ll carry a balance (utilisation stays higher)."
+        },
+        {
+          "id": "opt_c_m02",
+          "label": "Miss the payment",
+          "effects": {
+            "paymentLate": true
+          },
+          "explain": "A missed payment hurts your score heavily and takes time to recover."
+        }
+      ],
+      "tags": [
+        "payment_history",
+        "utilisation"
+      ]
+    },
+    {
+      "id": "m03_multiple_applications",
+      "month": 3,
+      "prompt": "You want a phone contract. What do you do?",
+      "options": [
+        {
+          "id": "opt_a_m03",
+          "label": "Apply once to your best option",
+          "effects": {
+            "hardInquiryCount": 1
+          },
+          "explain": "One hard check is normal. Several in a short time looks risky."
+        },
+        {
+          "id": "opt_b_m03",
+          "label": "Apply to 3 providers to \u2018see who says yes\u2019",
+          "effects": {
+            "hardInquiryCount": 3
+          },
+          "explain": "Stacking applications can drag your score down short-term."
+        },
+        {
+          "id": "opt_c_m03",
+          "label": "Don\u2019t apply yet; build history for 3 months",
+          "effects": {
+            "hardInquiryCount": 0
+          },
+          "explain": "Patience can help: more on-time payments + stable utilisation."
+        }
+      ],
+      "tags": [
+        "inquiries"
+      ]
+    },
+    {
+      "id": "m04_limit_increase",
+      "month": 4,
+      "prompt": "Your bank offers a credit limit increase from \u00a3500 \u2192 \u00a31,000. What do you do?",
+      "options": [
+        {
+          "id": "opt_a_m04",
+          "label": "Accept and keep spending the same",
+          "effects": {
+            "limitIncrease": 500,
+            "spendIncrease": 0,
+            "hardInquiryCount": 0
+          },
+          "explain": "Higher limit can reduce utilisation if you don\u2019t increase spending."
+        },
+        {
+          "id": "opt_b_m04",
+          "label": "Accept and spend more because you \u2018can\u2019",
+          "effects": {
+            "limitIncrease": 500,
+            "spendIncrease": 0.5
+          },
+          "explain": "If your balance rises too, your utilisation may not improve."
+        },
+        {
+          "id": "opt_c_m04",
+          "label": "Decline",
+          "effects": {
+            "limitIncrease": 0
+          },
+          "explain": "Fine choice. Just keep utilisation low and pay on time."
+        }
+      ],
+      "tags": [
+        "utilisation"
+      ]
+    },
+    {
+      "id": "m05_close_oldest_account",
+      "month": 5,
+      "prompt": "You\u2019re tidying up. Do you close your first card to \u2018be safe\u2019?",
+      "options": [
+        {
+          "id": "opt_a_m05",
+          "label": "Keep it open and use it lightly",
+          "effects": {
+            "closeAccount": false
+          },
+          "explain": "Keeping older accounts open can help your average credit age."
+        },
+        {
+          "id": "opt_b_m05",
+          "label": "Close it",
+          "effects": {
+            "closeAccount": true
+          },
+          "explain": "Closing can reduce available credit and shorten history."
+        }
+      ],
+      "tags": [
+        "age",
+        "utilisation"
+      ]
+    },
+    {
+      "id": "m06_bnpl_spree",
+      "month": 6,
+      "prompt": "You see a sale and spread purchases across Buy-Now-Pay-Later plans. What happens?",
+      "options": [
+        {
+          "id": "opt_a_m06",
+          "label": "Skip BNPL; buy one item you can pay for",
+          "effects": {
+            "newAccounts": 0,
+            "paymentOnTime": true
+          },
+          "explain": "Fewer moving parts = fewer chances to miss a payment."
+        },
+        {
+          "id": "opt_b_m06",
+          "label": "Use one BNPL plan and set reminders",
+          "effects": {
+            "newAccounts": 1,
+            "paymentOnTime": true
+          },
+          "explain": "If you manage it perfectly, it\u2019s fine. The risk is missing due dates."
+        },
+        {
+          "id": "opt_c_m06",
+          "label": "Open 3 BNPL plans",
+          "effects": {
+            "newAccounts": 3,
+            "paymentLateRisk": true
+          },
+          "explain": "More accounts + due dates increases slip-up risk and can hurt your profile."
+        }
+      ],
+      "tags": [
+        "payment_history",
+        "age",
+        "mix"
+      ]
+    },
+    {
+      "id": "m07_set_up_autopay",
+      "month": 7,
+      "prompt": "How do you make sure you never miss a payment?",
+      "options": [
+        {
+          "id": "opt_a_m07",
+          "label": "Set up autopay for at least the minimum + a calendar reminder",
+          "effects": {
+            "autopay": true,
+            "paymentOnTimeBoost": true
+          },
+          "explain": "This is the #1 protection against credit score damage."
+        },
+        {
+          "id": "opt_b_m07",
+          "label": "Just remember",
+          "effects": {
+            "autopay": false,
+            "paymentLateRisk": true
+          },
+          "explain": "Missing once can wipe out months of progress."
+        }
+      ],
+      "tags": [
+        "payment_history"
+      ]
+    },
+    {
+      "id": "m08_overdraft_vs_credit",
+      "month": 8,
+      "prompt": "You\u2019re short \u00a360 before payday. What\u2019s the best move?",
+      "options": [
+        {
+          "id": "opt_a_m08",
+          "label": "Use savings/emergency fund and top it back up on payday",
+          "effects": {
+            "creditUse": 0,
+            "paymentOnTime": true
+          },
+          "explain": "Best for your credit: no borrowing, no hard checks, no risk of missed payments."
+        },
+        {
+          "id": "opt_b_m08",
+          "label": "Use the card (small amount) and pay it off in full on payday",
+          "effects": {
+            "utilisationTargetDelta": 0.05,
+            "paymentOnTime": true
+          },
+          "explain": "Fine if it stays small and you clear it fast \u2014 the risk is carrying a balance."
+        },
+        {
+          "id": "opt_c_m08",
+          "label": "Go into an unarranged overdraft",
+          "effects": {
+            "fees": true,
+            "stress": true,
+            "paymentLateRisk": true
+          },
+          "explain": "Often expensive and can spiral into missed payments \u2014 worst option here."
+        }
+      ],
+      "tags": [
+        "utilisation",
+        "habits"
+      ]
+    },
+    {
+      "id": "m09_new_card_for_rewards",
+      "month": 9,
+      "prompt": "A new card offers rewards. Do you apply?",
+      "options": [
+        {
+          "id": "opt_a_m09",
+          "label": "No \u2014 you\u2019re building stability first",
+          "effects": {
+            "hardInquiryCount": 0,
+            "newAccounts": 0
+          },
+          "explain": "Stability builds score faster than chasing perks early."
+        },
+        {
+          "id": "opt_b_m09",
+          "label": "Yes \u2014 one application only",
+          "effects": {
+            "hardInquiryCount": 1,
+            "newAccounts": 1
+          },
+          "explain": "New accounts can reduce average age and add an inquiry."
+        }
+      ],
+      "tags": [
+        "inquiries",
+        "age"
+      ]
+    },
+    {
+      "id": "m10_utilisation_end_of_month",
+      "month": 10,
+      "prompt": "Your statement is due tomorrow and your card is at 65% utilisation. What do you do?",
+      "options": [
+        {
+          "id": "opt_a_m10",
+          "label": "Make an extra payment today to bring it below 30%",
+          "effects": {
+            "utilisationTarget": 0.25
+          },
+          "explain": "Your statement balance matters \u2014 lowering it can boost your score."
+        },
+        {
+          "id": "opt_b_m10",
+          "label": "Leave it \u2014 you\u2019ll pay next month",
+          "effects": {
+            "utilisationTarget": 0.65
+          },
+          "explain": "High statement balances can hold your score down."
+        }
+      ],
+      "tags": [
+        "utilisation"
+      ]
+    },
+    {
+      "id": "m11_late_payment_repair",
+      "month": 11,
+      "prompt": "You realise you missed a payment last month. What\u2019s the best move now?",
+      "options": [
+        {
+          "id": "opt_a_m11",
+          "label": "Pay immediately + set autopay going forward",
+          "effects": {
+            "repair": true,
+            "autopay": true
+          },
+          "explain": "You can\u2019t erase it instantly, but you can stop it happening again."
+        },
+        {
+          "id": "opt_b_m11",
+          "label": "Ignore it; it\u2019ll sort itself out",
+          "effects": {
+            "worsen": true
+          },
+          "explain": "Ignoring late payments can lead to defaults and bigger damage."
+        }
+      ],
+      "tags": [
+        "payment_history"
+      ]
+    },
+    {
+      "id": "m12_boss_level_mixed",
+      "month": 12,
+      "prompt": "Boss level: choose the best \u2018credit routine\u2019 for the next 3 months. (End of Year 1)?",
+      "options": [
+        {
+          "id": "opt_a_m12",
+          "label": "Autopay on + keep utilisation <10% + no new applications",
+          "effects": {
+            "routine": "best"
+          },
+          "explain": "This combo is the fastest way to build score and trust."
+        },
+        {
+          "id": "opt_b_m12",
+          "label": "Pay minimums + utilisation ~70% + apply for 2 more products",
+          "effects": {
+            "routine": "bad"
+          },
+          "explain": "This looks risky: high balances + more inquiries."
+        },
+        {
+          "id": "opt_c_m12",
+          "label": "Pay on time + utilisation 30\u201340% + one application",
+          "effects": {
+            "routine": "ok"
+          },
+          "explain": "Decent, but lower utilisation and fewer applications is better early on."
+        }
+      ],
+      "tags": [
+        "payment_history",
+        "utilisation",
+        "inquiries"
+      ]
+    },
+    {
+      "id": "m13_utilisation_monthly_spend",
+      "month": 13,
+      "prompt": "You\u2019ve just got your first credit card (limit \u00a3500). How much do you put on it this month?",
+      "options": [
+        {
+          "id": "opt_a_m13",
+          "label": "\u00a340\u2013\u00a350 (keep it under 10%)",
+          "effects": {
+            "utilisationTarget": 0.1,
+            "paymentOnTime": true
+          },
+          "explain": "Low utilisation is easier to manage and looks safer to lenders."
+        },
+        {
+          "id": "opt_b_m13",
+          "label": "\u00a3120\u2013\u00a3150 (around 30%)",
+          "effects": {
+            "utilisationTarget": 0.3,
+            "paymentOnTime": true
+          },
+          "explain": "30% is usually fine, but lower is better if you can."
+        },
+        {
+          "id": "opt_c_m13",
+          "label": "\u00a3350\u2013\u00a3450 (70\u201390%)",
+          "effects": {
+            "utilisationTarget": 0.85,
+            "paymentOnTime": true
+          },
+          "explain": "High utilisation can drop your score even if you pay on time."
+        }
+      ],
+      "tags": [
+        "utilisation"
+      ]
+    },
+    {
+      "id": "m14_pay_in_full_vs_minimum",
+      "month": 14,
+      "prompt": "Statement day. How do you pay it off?",
+      "options": [
+        {
+          "id": "opt_a_m14",
+          "label": "Pay in full",
+          "effects": {
+            "paymentOnTime": true,
+            "balanceAfterPayment": 0
+          },
+          "explain": "Paying in full avoids interest and keeps your balance low."
+        },
+        {
+          "id": "opt_b_m14",
+          "label": "Pay the minimum",
+          "effects": {
+            "paymentOnTime": true,
+            "balanceAfterPayment": "keep"
+          },
+          "explain": "You\u2019re on time, but you\u2019ll carry a balance (utilisation stays higher)."
+        },
+        {
+          "id": "opt_c_m14",
+          "label": "Miss the payment",
+          "effects": {
+            "paymentLate": true
+          },
+          "explain": "A missed payment hurts your score heavily and takes time to recover."
+        }
+      ],
+      "tags": [
+        "payment_history",
+        "utilisation"
+      ]
+    },
+    {
+      "id": "m15_multiple_applications",
+      "month": 15,
+      "prompt": "You want a phone contract. What do you do?",
+      "options": [
+        {
+          "id": "opt_a_m15",
+          "label": "Apply once to your best option",
+          "effects": {
+            "hardInquiryCount": 1
+          },
+          "explain": "One hard check is normal. Several in a short time looks risky."
+        },
+        {
+          "id": "opt_b_m15",
+          "label": "Apply to 3 providers to \u2018see who says yes\u2019",
+          "effects": {
+            "hardInquiryCount": 3
+          },
+          "explain": "Stacking applications can drag your score down short-term."
+        },
+        {
+          "id": "opt_c_m15",
+          "label": "Don\u2019t apply yet; build history for 3 months",
+          "effects": {
+            "hardInquiryCount": 0
+          },
+          "explain": "Patience can help: more on-time payments + stable utilisation."
+        }
+      ],
+      "tags": [
+        "inquiries"
+      ]
+    },
+    {
+      "id": "m16_limit_increase",
+      "month": 16,
+      "prompt": "Your bank offers a credit limit increase from \u00a3500 \u2192 \u00a31,000. What do you do?",
+      "options": [
+        {
+          "id": "opt_a_m16",
+          "label": "Accept and keep spending the same",
+          "effects": {
+            "limitIncrease": 500,
+            "spendIncrease": 0,
+            "hardInquiryCount": 0
+          },
+          "explain": "Higher limit can reduce utilisation if you don\u2019t increase spending."
+        },
+        {
+          "id": "opt_b_m16",
+          "label": "Accept and spend more because you \u2018can\u2019",
+          "effects": {
+            "limitIncrease": 500,
+            "spendIncrease": 0.5
+          },
+          "explain": "If your balance rises too, your utilisation may not improve."
+        },
+        {
+          "id": "opt_c_m16",
+          "label": "Decline",
+          "effects": {
+            "limitIncrease": 0
+          },
+          "explain": "Fine choice. Just keep utilisation low and pay on time."
+        }
+      ],
+      "tags": [
+        "utilisation"
+      ]
+    },
+    {
+      "id": "m17_close_oldest_account",
+      "month": 17,
+      "prompt": "You\u2019re tidying up. Do you close your first card to \u2018be safe\u2019?",
+      "options": [
+        {
+          "id": "opt_a_m17",
+          "label": "Keep it open and use it lightly",
+          "effects": {
+            "closeAccount": false
+          },
+          "explain": "Keeping older accounts open can help your average credit age."
+        },
+        {
+          "id": "opt_b_m17",
+          "label": "Close it",
+          "effects": {
+            "closeAccount": true
+          },
+          "explain": "Closing can reduce available credit and shorten history."
+        }
+      ],
+      "tags": [
+        "age",
+        "utilisation"
+      ]
+    },
+    {
+      "id": "m18_bnpl_spree",
+      "month": 18,
+      "prompt": "You see a sale and spread purchases across Buy-Now-Pay-Later plans. What happens?",
+      "options": [
+        {
+          "id": "opt_a_m18",
+          "label": "Skip BNPL; buy one item you can pay for",
+          "effects": {
+            "newAccounts": 0,
+            "paymentOnTime": true
+          },
+          "explain": "Fewer moving parts = fewer chances to miss a payment."
+        },
+        {
+          "id": "opt_b_m18",
+          "label": "Use one BNPL plan and set reminders",
+          "effects": {
+            "newAccounts": 1,
+            "paymentOnTime": true
+          },
+          "explain": "If you manage it perfectly, it\u2019s fine. The risk is missing due dates."
+        },
+        {
+          "id": "opt_c_m18",
+          "label": "Open 3 BNPL plans",
+          "effects": {
+            "newAccounts": 3,
+            "paymentLateRisk": true
+          },
+          "explain": "More accounts + due dates increases slip-up risk and can hurt your profile."
+        }
+      ],
+      "tags": [
+        "payment_history",
+        "age",
+        "mix"
+      ]
+    },
+    {
+      "id": "m19_set_up_autopay",
+      "month": 19,
+      "prompt": "How do you make sure you never miss a payment?",
+      "options": [
+        {
+          "id": "opt_a_m19",
+          "label": "Set up autopay for at least the minimum + a calendar reminder",
+          "effects": {
+            "autopay": true,
+            "paymentOnTimeBoost": true
+          },
+          "explain": "This is the #1 protection against credit score damage."
+        },
+        {
+          "id": "opt_b_m19",
+          "label": "Just remember",
+          "effects": {
+            "autopay": false,
+            "paymentLateRisk": true
+          },
+          "explain": "Missing once can wipe out months of progress."
+        }
+      ],
+      "tags": [
+        "payment_history"
+      ]
+    },
+    {
+      "id": "m20_overdraft_vs_credit",
+      "month": 20,
+      "prompt": "You\u2019re short \u00a360 before payday. What\u2019s the best move?",
+      "options": [
+        {
+          "id": "opt_a_m20",
+          "label": "Use savings/emergency fund and top it back up on payday",
+          "effects": {
+            "creditUse": 0,
+            "paymentOnTime": true
+          },
+          "explain": "Best for your credit: no borrowing, no hard checks, no risk of missed payments."
+        },
+        {
+          "id": "opt_b_m20",
+          "label": "Use the card (small amount) and pay it off in full on payday",
+          "effects": {
+            "utilisationTargetDelta": 0.05,
+            "paymentOnTime": true
+          },
+          "explain": "Fine if it stays small and you clear it fast \u2014 the risk is carrying a balance."
+        },
+        {
+          "id": "opt_c_m20",
+          "label": "Go into an unarranged overdraft",
+          "effects": {
+            "fees": true,
+            "stress": true,
+            "paymentLateRisk": true
+          },
+          "explain": "Often expensive and can spiral into missed payments \u2014 worst option here."
+        }
+      ],
+      "tags": [
+        "utilisation",
+        "habits"
+      ]
+    },
+    {
+      "id": "m21_new_card_for_rewards",
+      "month": 21,
+      "prompt": "A new card offers rewards. Do you apply?",
+      "options": [
+        {
+          "id": "opt_a_m21",
+          "label": "No \u2014 you\u2019re building stability first",
+          "effects": {
+            "hardInquiryCount": 0,
+            "newAccounts": 0
+          },
+          "explain": "Stability builds score faster than chasing perks early."
+        },
+        {
+          "id": "opt_b_m21",
+          "label": "Yes \u2014 one application only",
+          "effects": {
+            "hardInquiryCount": 1,
+            "newAccounts": 1
+          },
+          "explain": "New accounts can reduce average age and add an inquiry."
+        }
+      ],
+      "tags": [
+        "inquiries",
+        "age"
+      ]
+    },
+    {
+      "id": "m22_utilisation_end_of_month",
+      "month": 22,
+      "prompt": "Your statement is due tomorrow and your card is at 65% utilisation. What do you do?",
+      "options": [
+        {
+          "id": "opt_a_m22",
+          "label": "Make an extra payment today to bring it below 30%",
+          "effects": {
+            "utilisationTarget": 0.25
+          },
+          "explain": "Your statement balance matters \u2014 lowering it can boost your score."
+        },
+        {
+          "id": "opt_b_m22",
+          "label": "Leave it \u2014 you\u2019ll pay next month",
+          "effects": {
+            "utilisationTarget": 0.65
+          },
+          "explain": "High statement balances can hold your score down."
+        }
+      ],
+      "tags": [
+        "utilisation"
+      ]
+    },
+    {
+      "id": "m23_late_payment_repair",
+      "month": 23,
+      "prompt": "You realise you missed a payment last month. What\u2019s the best move now?",
+      "options": [
+        {
+          "id": "opt_a_m23",
+          "label": "Pay immediately + set autopay going forward",
+          "effects": {
+            "repair": true,
+            "autopay": true
+          },
+          "explain": "You can\u2019t erase it instantly, but you can stop it happening again."
+        },
+        {
+          "id": "opt_b_m23",
+          "label": "Ignore it; it\u2019ll sort itself out",
+          "effects": {
+            "worsen": true
+          },
+          "explain": "Ignoring late payments can lead to defaults and bigger damage."
+        }
+      ],
+      "tags": [
+        "payment_history"
+      ]
+    },
+    {
+      "id": "m24_boss_level_mixed",
+      "month": 24,
+      "prompt": "Boss level: choose the best \u2018credit routine\u2019 for the next 3 months. (End of Year 2)?",
+      "options": [
+        {
+          "id": "opt_a_m24",
+          "label": "Autopay on + keep utilisation <10% + no new applications",
+          "effects": {
+            "routine": "best"
+          },
+          "explain": "This combo is the fastest way to build score and trust."
+        },
+        {
+          "id": "opt_b_m24",
+          "label": "Pay minimums + utilisation ~70% + apply for 2 more products",
+          "effects": {
+            "routine": "bad"
+          },
+          "explain": "This looks risky: high balances + more inquiries."
+        },
+        {
+          "id": "opt_c_m24",
+          "label": "Pay on time + utilisation 30\u201340% + one application",
+          "effects": {
+            "routine": "ok"
+          },
+          "explain": "Decent, but lower utilisation and fewer applications is better early on."
+        }
+      ],
+      "tags": [
+        "payment_history",
+        "utilisation",
+        "inquiries"
+      ]
+    },
+    {
+      "id": "m25_utilisation_monthly_spend",
+      "month": 25,
+      "prompt": "You\u2019ve just got your first credit card (limit \u00a3500). How much do you put on it this month?",
+      "options": [
+        {
+          "id": "opt_a_m25",
+          "label": "\u00a340\u2013\u00a350 (keep it under 10%)",
+          "effects": {
+            "utilisationTarget": 0.1,
+            "paymentOnTime": true
+          },
+          "explain": "Low utilisation is easier to manage and looks safer to lenders."
+        },
+        {
+          "id": "opt_b_m25",
+          "label": "\u00a3120\u2013\u00a3150 (around 30%)",
+          "effects": {
+            "utilisationTarget": 0.3,
+            "paymentOnTime": true
+          },
+          "explain": "30% is usually fine, but lower is better if you can."
+        },
+        {
+          "id": "opt_c_m25",
+          "label": "\u00a3350\u2013\u00a3450 (70\u201390%)",
+          "effects": {
+            "utilisationTarget": 0.85,
+            "paymentOnTime": true
+          },
+          "explain": "High utilisation can drop your score even if you pay on time."
+        }
+      ],
+      "tags": [
+        "utilisation"
+      ]
+    },
+    {
+      "id": "m26_pay_in_full_vs_minimum",
+      "month": 26,
+      "prompt": "Statement day. How do you pay it off?",
+      "options": [
+        {
+          "id": "opt_a_m26",
+          "label": "Pay in full",
+          "effects": {
+            "paymentOnTime": true,
+            "balanceAfterPayment": 0
+          },
+          "explain": "Paying in full avoids interest and keeps your balance low."
+        },
+        {
+          "id": "opt_b_m26",
+          "label": "Pay the minimum",
+          "effects": {
+            "paymentOnTime": true,
+            "balanceAfterPayment": "keep"
+          },
+          "explain": "You\u2019re on time, but you\u2019ll carry a balance (utilisation stays higher)."
+        },
+        {
+          "id": "opt_c_m26",
+          "label": "Miss the payment",
+          "effects": {
+            "paymentLate": true
+          },
+          "explain": "A missed payment hurts your score heavily and takes time to recover."
+        }
+      ],
+      "tags": [
+        "payment_history",
+        "utilisation"
+      ]
+    },
+    {
+      "id": "m27_multiple_applications",
+      "month": 27,
+      "prompt": "You want a phone contract. What do you do?",
+      "options": [
+        {
+          "id": "opt_a_m27",
+          "label": "Apply once to your best option",
+          "effects": {
+            "hardInquiryCount": 1
+          },
+          "explain": "One hard check is normal. Several in a short time looks risky."
+        },
+        {
+          "id": "opt_b_m27",
+          "label": "Apply to 3 providers to \u2018see who says yes\u2019",
+          "effects": {
+            "hardInquiryCount": 3
+          },
+          "explain": "Stacking applications can drag your score down short-term."
+        },
+        {
+          "id": "opt_c_m27",
+          "label": "Don\u2019t apply yet; build history for 3 months",
+          "effects": {
+            "hardInquiryCount": 0
+          },
+          "explain": "Patience can help: more on-time payments + stable utilisation."
+        }
+      ],
+      "tags": [
+        "inquiries"
+      ]
+    },
+    {
+      "id": "m28_limit_increase",
+      "month": 28,
+      "prompt": "Your bank offers a credit limit increase from \u00a3500 \u2192 \u00a31,000. What do you do?",
+      "options": [
+        {
+          "id": "opt_a_m28",
+          "label": "Accept and keep spending the same",
+          "effects": {
+            "limitIncrease": 500,
+            "spendIncrease": 0,
+            "hardInquiryCount": 0
+          },
+          "explain": "Higher limit can reduce utilisation if you don\u2019t increase spending."
+        },
+        {
+          "id": "opt_b_m28",
+          "label": "Accept and spend more because you \u2018can\u2019",
+          "effects": {
+            "limitIncrease": 500,
+            "spendIncrease": 0.5
+          },
+          "explain": "If your balance rises too, your utilisation may not improve."
+        },
+        {
+          "id": "opt_c_m28",
+          "label": "Decline",
+          "effects": {
+            "limitIncrease": 0
+          },
+          "explain": "Fine choice. Just keep utilisation low and pay on time."
+        }
+      ],
+      "tags": [
+        "utilisation"
+      ]
+    },
+    {
+      "id": "m29_close_oldest_account",
+      "month": 29,
+      "prompt": "You\u2019re tidying up. Do you close your first card to \u2018be safe\u2019?",
+      "options": [
+        {
+          "id": "opt_a_m29",
+          "label": "Keep it open and use it lightly",
+          "effects": {
+            "closeAccount": false
+          },
+          "explain": "Keeping older accounts open can help your average credit age."
+        },
+        {
+          "id": "opt_b_m29",
+          "label": "Close it",
+          "effects": {
+            "closeAccount": true
+          },
+          "explain": "Closing can reduce available credit and shorten history."
+        }
+      ],
+      "tags": [
+        "age",
+        "utilisation"
+      ]
+    },
+    {
+      "id": "m30_bnpl_spree",
+      "month": 30,
+      "prompt": "You see a sale and spread purchases across Buy-Now-Pay-Later plans. What happens?",
+      "options": [
+        {
+          "id": "opt_a_m30",
+          "label": "Skip BNPL; buy one item you can pay for",
+          "effects": {
+            "newAccounts": 0,
+            "paymentOnTime": true
+          },
+          "explain": "Fewer moving parts = fewer chances to miss a payment."
+        },
+        {
+          "id": "opt_b_m30",
+          "label": "Use one BNPL plan and set reminders",
+          "effects": {
+            "newAccounts": 1,
+            "paymentOnTime": true
+          },
+          "explain": "If you manage it perfectly, it\u2019s fine. The risk is missing due dates."
+        },
+        {
+          "id": "opt_c_m30",
+          "label": "Open 3 BNPL plans",
+          "effects": {
+            "newAccounts": 3,
+            "paymentLateRisk": true
+          },
+          "explain": "More accounts + due dates increases slip-up risk and can hurt your profile."
+        }
+      ],
+      "tags": [
+        "payment_history",
+        "age",
+        "mix"
+      ]
+    },
+    {
+      "id": "m31_set_up_autopay",
+      "month": 31,
+      "prompt": "How do you make sure you never miss a payment?",
+      "options": [
+        {
+          "id": "opt_a_m31",
+          "label": "Set up autopay for at least the minimum + a calendar reminder",
+          "effects": {
+            "autopay": true,
+            "paymentOnTimeBoost": true
+          },
+          "explain": "This is the #1 protection against credit score damage."
+        },
+        {
+          "id": "opt_b_m31",
+          "label": "Just remember",
+          "effects": {
+            "autopay": false,
+            "paymentLateRisk": true
+          },
+          "explain": "Missing once can wipe out months of progress."
+        }
+      ],
+      "tags": [
+        "payment_history"
+      ]
+    },
+    {
+      "id": "m32_overdraft_vs_credit",
+      "month": 32,
+      "prompt": "You\u2019re short \u00a360 before payday. What\u2019s the best move?",
+      "options": [
+        {
+          "id": "opt_a_m32",
+          "label": "Use savings/emergency fund and top it back up on payday",
+          "effects": {
+            "creditUse": 0,
+            "paymentOnTime": true
+          },
+          "explain": "Best for your credit: no borrowing, no hard checks, no risk of missed payments."
+        },
+        {
+          "id": "opt_b_m32",
+          "label": "Use the card (small amount) and pay it off in full on payday",
+          "effects": {
+            "utilisationTargetDelta": 0.05,
+            "paymentOnTime": true
+          },
+          "explain": "Fine if it stays small and you clear it fast \u2014 the risk is carrying a balance."
+        },
+        {
+          "id": "opt_c_m32",
+          "label": "Go into an unarranged overdraft",
+          "effects": {
+            "fees": true,
+            "stress": true,
+            "paymentLateRisk": true
+          },
+          "explain": "Often expensive and can spiral into missed payments \u2014 worst option here."
+        }
+      ],
+      "tags": [
+        "utilisation",
+        "habits"
+      ]
+    },
+    {
+      "id": "m33_new_card_for_rewards",
+      "month": 33,
+      "prompt": "A new card offers rewards. Do you apply?",
+      "options": [
+        {
+          "id": "opt_a_m33",
+          "label": "No \u2014 you\u2019re building stability first",
+          "effects": {
+            "hardInquiryCount": 0,
+            "newAccounts": 0
+          },
+          "explain": "Stability builds score faster than chasing perks early."
+        },
+        {
+          "id": "opt_b_m33",
+          "label": "Yes \u2014 one application only",
+          "effects": {
+            "hardInquiryCount": 1,
+            "newAccounts": 1
+          },
+          "explain": "New accounts can reduce average age and add an inquiry."
+        }
+      ],
+      "tags": [
+        "inquiries",
+        "age"
+      ]
+    },
+    {
+      "id": "m34_utilisation_end_of_month",
+      "month": 34,
+      "prompt": "Your statement is due tomorrow and your card is at 65% utilisation. What do you do?",
+      "options": [
+        {
+          "id": "opt_a_m34",
+          "label": "Make an extra payment today to bring it below 30%",
+          "effects": {
+            "utilisationTarget": 0.25
+          },
+          "explain": "Your statement balance matters \u2014 lowering it can boost your score."
+        },
+        {
+          "id": "opt_b_m34",
+          "label": "Leave it \u2014 you\u2019ll pay next month",
+          "effects": {
+            "utilisationTarget": 0.65
+          },
+          "explain": "High statement balances can hold your score down."
+        }
+      ],
+      "tags": [
+        "utilisation"
+      ]
+    },
+    {
+      "id": "m35_late_payment_repair",
+      "month": 35,
+      "prompt": "You realise you missed a payment last month. What\u2019s the best move now?",
+      "options": [
+        {
+          "id": "opt_a_m35",
+          "label": "Pay immediately + set autopay going forward",
+          "effects": {
+            "repair": true,
+            "autopay": true
+          },
+          "explain": "You can\u2019t erase it instantly, but you can stop it happening again."
+        },
+        {
+          "id": "opt_b_m35",
+          "label": "Ignore it; it\u2019ll sort itself out",
+          "effects": {
+            "worsen": true
+          },
+          "explain": "Ignoring late payments can lead to defaults and bigger damage."
+        }
+      ],
+      "tags": [
+        "payment_history"
+      ]
+    },
+    {
+      "id": "m36_boss_level_mixed",
+      "month": 36,
+      "prompt": "Boss level: choose the best \u2018credit routine\u2019 for the next 3 months. (End of Year 3)?",
+      "options": [
+        {
+          "id": "opt_a_m36",
+          "label": "Autopay on + keep utilisation <10% + no new applications",
+          "effects": {
+            "routine": "best"
+          },
+          "explain": "This combo is the fastest way to build score and trust."
+        },
+        {
+          "id": "opt_b_m36",
+          "label": "Pay minimums + utilisation ~70% + apply for 2 more products",
+          "effects": {
+            "routine": "bad"
+          },
+          "explain": "This looks risky: high balances + more inquiries."
+        },
+        {
+          "id": "opt_c_m36",
+          "label": "Pay on time + utilisation 30\u201340% + one application",
+          "effects": {
+            "routine": "ok"
+          },
+          "explain": "Decent, but lower utilisation and fewer applications is better early on."
+        }
+      ],
+      "tags": [
+        "payment_history",
+        "utilisation",
+        "inquiries"
+      ]
+    }
+  ]
+}
